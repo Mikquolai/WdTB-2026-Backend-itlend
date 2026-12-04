@@ -1,10 +1,13 @@
 
-package pl.wsb.itlend.lending.repository;
+package pl.wsb.itlend.inventory.entity;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
+
+import pl.wsb.itlend.lending.repository.EquipmentRepository;
+import pl.wsb.itlend.lending.repository.LocationEquipmentSummary;
 
 import java.math.BigDecimal;
 import java.util.List;

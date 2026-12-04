@@ -1,4 +1,4 @@
-package pl.wsb.itlend.lending.repository;
+package pl.wsb.itlend.inventory.entity;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;

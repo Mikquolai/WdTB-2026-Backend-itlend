@@ -1,4 +1,4 @@
-package pl.wsb.itlend.lending.repository;
+package pl.wsb.itlend.inventory.repository;
 
 import java.math.BigDecimal;
 

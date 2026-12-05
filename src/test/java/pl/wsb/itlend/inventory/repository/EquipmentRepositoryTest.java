@@ -1,10 +1,11 @@
-
-package pl.wsb.itlend.lending.repository;
+package pl.wsb.itlend.inventory.repository;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
+
+import pl.wsb.itlend.inventory.entity.Equipment;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -16,6 +17,28 @@ class EquipmentRepositoryTest {
 
     @Autowired
     private EquipmentRepository equipmentRepository;
+
+    @Test
+    @DisplayName("P1 Jaki sprzęt znajduje się w lokalizacji o podanej nazwie? Od najwyższej ceny zakupu.")
+    void questionOne() {
+
+        List<Equipment> result =
+                equipmentRepository.findByLocation_NameOrderByPurchasePriceDesc("Oddział Kraków");
+
+        // Kraków - 2 urządzenia, razem 6150 zł
+        assertEquals(2, result.size());
+
+        // sortowanie malejąco po cenie zakupu
+        assertTrue(
+                result.get(0).getPurchasePrice()
+                        .compareTo(result.get(1).getPurchasePrice()) >= 0
+        );
+
+        BigDecimal sum = result.stream()
+                .map(Equipment::getPurchasePrice)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        assertEquals(0, new BigDecimal("6150.00").compareTo(sum));
+    }
 
     @Test
     @DisplayName("P3 - zestawienie sprzętu według lokalizacji")

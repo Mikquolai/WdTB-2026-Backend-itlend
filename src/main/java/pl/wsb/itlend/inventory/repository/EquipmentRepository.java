@@ -1,8 +1,9 @@
 
-package pl.wsb.itlend.lending.repository;
+package pl.wsb.itlend.inventory.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+
 import pl.wsb.itlend.inventory.entity.Equipment;
 
 import java.util.List;
@@ -23,4 +24,5 @@ public interface EquipmentRepository extends JpaRepository<Equipment, Long> {
         ORDER BY SUM(e.purchasePrice) DESC
     """)
     List<LocationEquipmentSummary> findLocationEquipmentSummary();
+    List<Equipment> findByLocation_NameOrderByPurchasePriceDesc(String name);
 }

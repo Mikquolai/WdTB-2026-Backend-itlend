@@ -25,4 +25,7 @@ public interface EquipmentRepository extends JpaRepository<Equipment, Long> {
     """)
     List<LocationEquipmentSummary> findLocationEquipmentSummary();
     List<Equipment> findByLocation_NameOrderByPurchasePriceDesc(String name);
+
+    // LAB 05 - reguła przy dodawaniu: numer seryjny musi być unikalny
+    boolean existsBySerialNumber(String serialNumber);
 }
